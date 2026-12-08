@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Diretório GMN</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2937;--mut:#6b7280;--acc:#0f766e;--line:#e5e7eb}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--acc);color:#fff;padding:18px 16px}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:4px 0 0;font-size:.9rem;opacity:.9}
+nav{display:flex;gap:4px;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav button{border:0;background:none;padding:10px 14px;font-size:.95rem;border-radius:8px;color:var(--mut);cursor:pointer}
+nav button.on{background:#e6f4f2;color:var(--acc);font-weight:600}
+main{max-width:760px;margin:0 auto;padding:16px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card h2{margin:0 0 6px;font-size:1.05rem}
+.card p{margin:0 0 8px;color:var(--mut);font-size:.92rem}
+a.btn{display:inline-block;margin:4px 6px 0 0;padding:8px 12px;border-radius:8px;background:var(--acc);color:#fff;text-decoration:none;font-size:.9rem}
+a.btn.alt{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+ul{margin:6px 0 0;padding-left:20px}li{margin:4px 0}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Diretório GMN</h1>
+  <p>Google Meu Negócio · Estrelaqui</p>
+</header>
+<nav>
+  <button class="on" data-t="inicio">Início</button>
+  <button data-t="pacote">Pacote de Entrada</button>
+</nav>
+<main>
+<section id="inicio" class="on">
+  <div class="card">
+    <h2>Diretório - GMN (Notion)</h2>
+    <p>Ferramentas, Central de Textos e recursos do serviço.</p>
+    <a class="btn" href="https://app.notion.com/p/3d9c3f94085f80e2887bfb37ec3af2e7" target="_blank" rel="noopener">Abrir no Notion</a>
+  </div>
+  <div class="card">
+    <h2>Diretório GMN (Drive)</h2>
+    <p>Pasta raiz com o Pacote de Entrada, a Rotina GMN, os mini-apps e a planilha Estrelaqui.</p>
+    <a class="btn" href="https://drive.google.com/drive/folders/1xEWhmBfdQagaQkpYnnloj6M9s9p6WI9a" target="_blank" rel="noopener">Abrir no Drive</a>
+  </div>
+  <div class="card">
+    <h2>Rotina GMN</h2>
+    <a class="btn alt" href="https://drive.google.com/drive/folders/13XYdQ_xwnqx-Vn6K6gP4SwscN0ZnT6fX" target="_blank" rel="noopener">Abrir pasta</a>
+  </div>
+</section>
+
+<section id="pacote">
+  <div class="card">
+    <h2>Pacote de Entrada</h2>
+    <p>Otimização única de perfil, com complemento de biosite e site.</p>
+    <a class="btn" href="https://app.notion.com/p/430c3f94085f815d926fc00888f3aae7" target="_blank" rel="noopener">Página no Notion</a>
+    <a class="btn alt" href="https://drive.google.com/drive/folders/1JgLAbb2JclWaViRMquiDTWuWWF8YjWDP" target="_blank" rel="noopener">Pasta no Drive</a>
+  </div>
+  <div class="card">
+    <h2>Materiais</h2>
+    <ul>
+      <li>Plaquinha e cartão de avaliação (QR + NFC)</li>
+      <li>Fornecedores de plaquinha e de mini site</li>
+      <li>Kit de posts, guias e contrato</li>
+      <li>Formulário de cadastro do cliente</li>
+    </ul>
+    <a class="btn alt" href="https://app.notion.com/p/42fc3f94085f81dfa49ae9f011e2f456" target="_blank" rel="noopener">Fornecedores (Notion)</a>
+  </div>
+</section>
+</main>
+<footer>Uso interno · valores e custos ficam no Notion</footer>
+<script>
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button,section').forEach(e=>e.classList.remove('on'));
+  b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');
+  location.hash=b.dataset.t;
+});
+const h=location.hash.slice(1);if(h&&document.getElementById(h))document.querySelector('[data-t="'+h+'"]').click();
+</script>
+</body>
+</html>
